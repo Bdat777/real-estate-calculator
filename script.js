@@ -134,60 +134,71 @@ function calculateROI(){
 
         "roiResult",
 
-`
-<strong>Entered Values</strong>
+        `
 
-<br><br>
+        <div class="result-section">
 
-Property Price:
-${money(price)} AED
+            <h4>🏠 Property Details</h4>
 
-<br>
+            <div class="result-row">
+                <span>Property Price</span>
+                <strong>${money(price)} AED</strong>
+            </div>
 
-Other Charges:
-${money(other)} AED
+            <div class="result-row">
+                <span>Other Charges</span>
+                <strong>${money(other)} AED</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>Expected Rent</span>
+                <strong>${money(rent)} AED</strong>
+            </div>
 
-Expected Rent:
-${money(rent)} AED
+            <div class="result-row">
+                <span>Unit Size</span>
+                <strong>${money(size)} SQFT</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>Service Charge</span>
+                <strong>${money(service)} AED / SQFT</strong>
+            </div>
 
-Unit Size:
-${money(size)} SQFT
+        </div>
 
-<br>
+        <div class="result-section">
 
-Service Charge:
-${money(service)} AED / SQFT
+            <h4>📊 Investment Analysis</h4>
 
-<br><br>
+            <div class="result-row">
+                <span>Annual Service Charge</span>
+                <strong>${money(annualService)} AED</strong>
+            </div>
 
-<strong>Results</strong>
+            <div class="result-row">
+                <span>Net Profit</span>
+                <strong>${money(netProfit)} AED</strong>
+            </div>
 
-<br><br>
+            <div class="result-row">
+                <span>Total Investment</span>
+                <strong>${money(investment)} AED</strong>
+            </div>
 
-Annual Service Charge:
-${money(annualService)} AED
+        </div>
 
-<br>
+        <div class="result-total-box">
 
-Net Profit:
-${money(netProfit)} AED
+            <h4>ROI</h4>
 
-<br>
+            <div class="result-total">
+                ${roi}%
+            </div>
 
-Total Investment:
-${money(investment)} AED
+        </div>
 
-<br>
-
-ROI:
-
-${money(roi)}%
-
-`
+        `
 
     );
 
@@ -223,50 +234,56 @@ function calculateRent(){
 
         "rentResult",
 
-`
-<strong>Entered Values</strong>
+        `
 
-<br><br>
+        <div class="result-section">
 
-Property Price:
-${money(price)} AED
+            <h4>🏠 Property Details</h4>
 
-<br>
+            <div class="result-row">
+                <span>Property Price</span>
+                <strong>${money(price)} AED</strong>
+            </div>
 
-Other Charges:
-${money(other)} AED
+            <div class="result-row">
+                <span>Other Charges</span>
+                <strong>${money(other)} AED</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>ROI</span>
+                <strong>${roi}%</strong>
+            </div>
 
-ROI:
-${money(roi)}%
+            <div class="result-row">
+                <span>Unit Size</span>
+                <strong>${money(size)} SQFT</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>Service Charge</span>
+                <strong>${money(service)} AED / SQFT</strong>
+            </div>
 
-Unit Size:
-${money(size)} SQFT
+        </div>
 
-<br>
+        <div class="result-section">
 
-Service Charge:
-${money(service)} AED / SQFT
+            <h4>📊 Rental Analysis</h4>
 
-<br><br>
+            <div class="result-row">
+                <span>Annual Service Charge</span>
+                <strong>${money(annualService)} AED</strong>
+            </div>
 
-<strong>Results</strong>
+            <div class="result-row">
+                <span>Expected Annual Rent</span>
+                <strong>${money(expectedRent)} AED</strong>
+            </div>
 
-<br><br>
+        </div>
 
-Annual Service Charge:
-${money(annualService)} AED
-
-<br>
-
-Expected Rent:
-
-${money(expectedRent)} AED
-
-`
+        `
 
     );
 
@@ -324,99 +341,109 @@ function calculateBreakdown(){
         upcomingPayment;
 
     showResult(
-
         "breakdownResult",
+        `
 
-`
-<strong>Entered Values</strong>
+        <div class="result-section">
 
-<br><br>
+            <h4>📋 Transaction Details</h4>
 
-Selling Price:
-${money(selling)} AED
+            <div class="result-row">
+                <span>Selling Price</span>
+                <strong>${money(selling)} AED</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>Original Price</span>
+                <strong>${money(original)} AED</strong>
+            </div>
 
-Original Price:
-${money(original)} AED
+            <div class="result-row">
+                <span>Paid Percentage</span>
+                <strong>${paidPercent}%</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>Upcoming Payments</span>
+                <strong>${upcomingPercent}%</strong>
+            </div>
 
-Paid:
-${money(paidPercent)}%
+        </div>
 
-<br>
+        <div class="result-section">
 
-Admin Fee:
-${money(adminFee)} AED
+            <h4>💰 Fees & Charges</h4>
 
-<br>
+            <div class="result-row">
+                <span>Admin Fee</span>
+                <strong>${money(adminFee)} AED</strong>
+            </div>
 
-NOC Fee:
-${money(noc)} AED
+            <div class="result-row">
+                <span>NOC Fee</span>
+                <strong>${money(noc)} AED</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>ADM / ADGM Fee</span>
+                <strong>${money(transferFee)} AED</strong>
+            </div>
 
-Late Payment Charges:
-${money(lpc)} AED
+            <div class="result-row">
+                <span>Commission + VAT</span>
+                <strong>${money(commissionVAT)} AED</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>Late Payment Charges</span>
+                <strong>${money(lpc)} AED</strong>
+            </div>
 
-Upcoming Payments:
-${money(upcomingPercent)}%
 
-<br><br>
+        </div>
 
-<strong>Results</strong>
+        <div class="result-section">
 
-<br><br>
+            <h4>🏠 Payment Breakdown</h4>
 
-Premium:
-${money(premium)} AED
+            <div class="result-row">
+                <span>Premium</span>
+                <strong>${money(premium)} AED</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>Pay to Owner</span>
+                <strong>${money(payOwner)} AED</strong>
+            </div>
 
-Paid Amount:
-${money(paidAmount)} AED
+            <div class="result-row">
+                <span>Pay to Developer</span>
+                <strong>${money(payDeveloper)} AED</strong>
+            </div>
 
-<br>
+            <div class="result-row">
+                <span>Upcoming Payment</span>
+                <strong>${money(upcomingPayment)} AED</strong>
+            </div>
 
-ADM / ADGM Fee:
-${money(transferFee)} AED
+            <div class="result-row">
+                <span>Total Extra Charges</span>
+                <strong>${money(extraCharges)} AED</strong>
+            </div>
 
-<br>
+        </div>
 
-Commission + VAT:
-${money(commissionVAT)} AED
+        <div class="result-total-box">
 
-<br>
+            <h4>Total Required</h4>
 
-Extra Charges:
-${money(extraCharges)} AED
+            <div class="result-total">
+                ${money(total)} AED
+            </div>
 
-<br>
+        </div>
 
-Pay to Owner:
-${money(payOwner)} AED
-
-<br>
-
-Pay to Developer:
-${money(payDeveloper)} AED
-
-<br>
-
-Upcoming Payment:
-${money(upcomingPayment)} AED
-
-<br>
-
-<strong>Total Required:</strong>
-
-${money(total)} AED
-
-`
-
+    `
     );
 
 }
