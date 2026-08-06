@@ -1,0 +1,396 @@
+/* ===========================================
+   GENERAL
+=========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #A46B3B;
+    --primary-dark: #8B572A;
+
+    --olive: #4F5F4A;
+    --olive-light: #6E6F4E;
+    --olive-active: #8C8B6A;
+
+    --background: #D6CCBC;
+    --card: #E7E6E2;
+    --sand: #CFC3AF;
+
+    --text: #4B3F36;
+    --shadow: rgba(0, 0, 0, 0.12);
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ===========================================
+   HEADER
+=========================================== */
+
+header {
+    background: var(--primary);
+    color: white;
+
+    text-align: center;
+
+    font-size: 30px;
+    font-weight: bold;
+
+    padding: 25px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ===========================================
+   TABS
+=========================================== */
+
+.tabs {
+    display: flex;
+    background: var(--olive);
+}
+
+.tab {
+    flex: 1;
+
+    border: none;
+    cursor: pointer;
+
+    padding: 16px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    color: white;
+    background: transparent;
+
+    transition: 0.25s;
+}
+
+.tab:hover {
+    background: var(--olive-light);
+}
+
+.tab.active {
+    background: var(--olive-active);
+}
+
+/* ===========================================
+   CONTAINER
+=========================================== */
+
+.container {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* ===========================================
+   SECTIONS
+=========================================== */
+
+.section {
+    display: none;
+    animation: fade 0.35s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================================
+   CARD
+=========================================== */
+
+.section-content {
+    background: var(--card);
+
+    padding: 32px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+.section-content:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.10),
+        0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ===========================================
+   TITLES
+=========================================== */
+
+h3 {
+    text-align: center;
+    margin-bottom: 25px;
+
+    font-size: 28px;
+
+    color: black;
+}
+
+/* ===========================================
+   FIELDS
+=========================================== */
+
+.field {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.field label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: 600;
+    font-size: 15px;
+
+    color: var(--text);
+}
+
+/* ===========================================
+   INPUTS
+=========================================== */
+
+.number-input {
+    width: 100%;
+
+    margin-bottom: 15px;
+
+    padding: 15px 18px;
+
+    font-size: 16px;
+
+    border: 1px solid #d5d0c8;
+    border-radius: 10px;
+
+    background: #faf9f7;
+
+    transition:
+        border-color 0.25s,
+        box-shadow 0.25s,
+        transform 0.15s;
+}
+
+.number-input:focus {
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(164, 107, 59, 0.15);
+
+    transform: translateY(-1px);
+}
+
+/* ===========================================
+   BUTTONS
+=========================================== */
+
+button {
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.button-group button {
+    flex: 1;
+
+    max-width: 220px;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+
+    transition:
+        background 0.25s,
+        transform 0.15s,
+        box-shadow 0.25s;
+}
+
+.button-group button:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.button-group button:active {
+    transform: translateY(1px);
+}
+
+.reset-btn {
+    background: #888;
+}
+
+.reset-btn:hover {
+    background: #666;
+}
+
+/* ===========================================
+   RESULT
+=========================================== */
+
+.result-section {
+    background: rgba(255, 255, 255, 0.45);
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+     margin-top: 20px; 
+}
+
+.result-section h4 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.result-row:last-child {
+    border-bottom: none;
+}
+
+.result-total-box {
+    background: var(--primary);
+    color: white;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+.result-total-box h4 {
+    margin-bottom: 10px;
+}
+
+.result-total {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* ===========================================
+   NOTES
+=========================================== */
+
+.notes {
+    margin-top: 25px;
+
+    background: var(--sand);
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+/* ===========================================
+   DIVIDER
+=========================================== */
+
+.breakdown-divider {
+    border: none;
+
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(0, 0, 0, 0.15),
+        transparent
+    );
+
+    margin: 25px 0;
+}
+
+/* ===========================================
+   MOBILE
+=========================================== */
+
+@media (max-width: 700px) {
+    header {
+        font-size: 22px;
+        padding: 18px;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    .tab {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .section-content {
+        padding: 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .button-group button {
+        max-width: 100%;
+        width: 100%;
+    }
+}
